@@ -1,26 +1,27 @@
-<p align="center"><img src="frontend/assets/img/logo.png" alt="Borasuki logo" width="112"></p>
+<div align="center">
 
-<h1 align="center">Borasuki</h1>
+<img src="frontend/assets/img/logo.png" alt="Borasuki logo" width="112" />
 
-<p align="center">A focused Windows desktop app for 2× upscaling anime and animation videos.</p>
+# Borasuki
 
-<p align="center"><code>Windows 10/11</code> · <code>NVIDIA GPU</code> · <code>TensorRT</code> · <code>Public beta</code></p>
+**A Windows app for 2× upscaling anime and animation video.**
 
-<p align="center">
-  <a href="https://github.com/huseyincancalti/Borasuki/releases/download/v1.0.0-beta.3/Borasuki-Setup-1.0.0-beta.3-win64.exe"><strong>Download for Windows</strong></a>
-  · <a href="#system-requirements">Check requirements</a>
-  · <a href="#quick-start">Get started</a>
-</p>
+[![Python 3](https://img.shields.io/badge/Python-3.11%2B-3776AB)](https://www.python.org/)
+[![TensorRT](https://img.shields.io/badge/Inference-TensorRT-76B900)](https://developer.nvidia.com/tensorrt)
 
-Borasuki is for people processing anime or other animated footage who want to create a 2× video, inspect a short before/after preview, and manage jobs in one place. Optional denoise and conservative color controls can improve a source, but they cannot restore detail that was never present. Results vary by video.
+</div>
 
-## Key features
+Borasuki creates 2× video output, lets you compare a short before-and-after preview, and manages jobs in a queue. Optional denoise and conservative color controls can affect the result, but cannot restore detail that was not in the source. Results vary by video.
 
-- **2× upscaling:** Real-CUGAN inference through TensorRT FP16 on a compatible NVIDIA GPU.
-- **Independent controls:** optional denoise with three levels; Adaptive, Reference, Original, and manual color modes. Adaptive selects one grade for the whole video.
-- **Preview and queue:** compare a short original/processed section before committing, add one or multiple videos, and manage jobs with state-appropriate pause, resume, retry, and cancel actions.
-- **MP4 or MKV output:** HEVC Main10 hardware encoding. MP4 warns before dropping incompatible subtitles or attachments; incompatible audio is not silently discarded.
-- **Update notifications:** background checks on startup and a manual check in Settings. Open the release page when you choose; updates are never installed automatically.
+<div align="center">
+
+**[Download](#download)** · **[Quick start](#quick-start)** · **[Features](#features)** · **[Screenshots](#screenshots)** · **[System requirements](#system-requirements)** · **[Privacy](#local-data-and-privacy)** · **[Run from source](#run-from-source)** · **[License](#third-party-components-and-license)**
+
+<br>
+
+<img src="docs/screenshots/borasuki-preview.png" alt="Before-and-after video preview" />
+
+</div>
 
 ## Download
 
@@ -32,10 +33,10 @@ The installer is about 30 MB. First-time in-app setup downloads approximately 3 
 
 The installer is not code-signed, so Windows may show a reputation warning. Its SHA-256 is listed on the [release page](https://github.com/huseyincancalti/Borasuki/releases/tag/v1.0.0-beta.3).
 
-## System requirements
+### System requirements
 
 | Required | Details |
-| --- | --- |
+|---|---|
 | Operating system | Windows 10 or 11, x64 |
 | Graphics | Compatible NVIDIA GPU and driver; no CPU fallback |
 | Storage | At least 7 GB free for initial setup |
@@ -50,25 +51,54 @@ This beta was tested on Windows 11 with an RTX 3050 Laptop GPU (4 GB VRAM). That
 3. Add a video, choose denoise and color settings, an output folder, and MP4 or MKV.
 4. Let the selected TensorRT engine prepare, then preview a short section or add the job to the queue. A new video/GPU/settings combination may take several minutes to prepare.
 
-## How it works
+## Features
 
-`FFMS2 decode → VapourSynth + Real-CUGAN → TensorRT FP16 → FFmpeg + NVIDIA NVENC output`
+- **2× upscaling:** Real-CUGAN inference through TensorRT FP16 on a compatible NVIDIA GPU.
+- **Independent controls:** Optional denoise with three levels; Adaptive, Reference, Original, and manual color modes. Adaptive selects one grade for the whole video.
+- **Preview and queue:** Compare a short original/processed section before committing, add one or multiple videos, and manage jobs with state-appropriate pause, resume, retry, and cancel actions.
+- **MP4 or MKV output:** HEVC Main10 hardware encoding. MP4 warns before dropping incompatible subtitles or attachments; incompatible audio is not silently discarded.
+- **Update notifications:** Background checks on startup and a manual check in Settings. Open the release page when you choose; updates are never installed automatically.
 
-The local WebView2 interface talks to a Python service. SQLite stores jobs and presets; rendering uses recoverable segments. Adaptive color analyzes samples and applies one conservative grade across the video, not scene-by-scene correction.
+## Screenshots
 
-## Local data and privacy
+<img src="docs/screenshots/borasuki-add-video.png" alt="Video and upscaling settings" />
+Choose a source video, output options, and upscaling settings.
 
-Source videos stay where you put them; outputs go to your chosen folder. History, settings, logs, packages, and caches remain on your computer under `%LOCALAPPDATA%\KaraKedi\Borasuki`. A fresh installation starts empty, and uninstalling leaves your own app data in place. Borasuki does not automatically upload videos, job history, or diagnostics; you decide whether to share diagnostic files.
+<img src="docs/screenshots/borasuki-queue.png" alt="Video job queue" />
+Monitor queued and running video jobs.
 
-On startup, the update checker requests the public GitHub release list. This sends no video paths, settings, history or diagnostics. GitHub receives a normal HTTPS request (including your IP address); a failed check does not block processing.
+<details>
+<summary>More screenshots</summary>
 
-## Known limitations
+<img src="docs/screenshots/borasuki-history.png" alt="Completed video jobs" />
+Review completed jobs in the history.
+
+<img src="docs/screenshots/borasuki-settings.png" alt="Borasuki settings" />
+Configure application settings.
+
+</details>
+
+## Limitations and privacy
+
+### Known limitations
 
 - Input must be compatible SDR, progressive, constant-frame-rate video. HDR, interlaced, and variable-frame-rate sources are not supported in this beta.
 - Visual gains depend on the source; upscaling and denoise can also soften fine detail. Check a preview before a long job.
 - Adaptive color is video-wide, not scene-aware. First-time engine preparation can be slow.
 - Clean-install behavior and GPU compatibility have been tested on a limited set of systems.
 - Update checks need internet access and can fail because of connectivity or GitHub rate limits. Manual checking is available in Settings.
+
+### Local data and privacy
+
+Source videos stay where you put them; outputs go to your chosen folder. History, settings, logs, packages, and caches remain on your computer under `%LOCALAPPDATA%\KaraKedi\Borasuki`. A fresh installation starts empty, and uninstalling leaves your own app data in place. Borasuki does not automatically upload videos, job history, or diagnostics; you decide whether to share diagnostic files.
+
+On startup, the update checker requests the public GitHub release list. This sends no video paths, settings, history or diagnostics. GitHub receives a normal HTTPS request (including your IP address); a failed check does not block processing.
+
+## How it works
+
+`FFMS2 decode → VapourSynth + Real-CUGAN → TensorRT FP16 → FFmpeg + NVIDIA NVENC output`
+
+The local WebView2 interface talks to a Python service. SQLite stores jobs and presets; rendering uses recoverable segments. Adaptive color analyzes samples and applies one conservative grade across the video, not scene-by-scene correction.
 
 ## Run from source
 
