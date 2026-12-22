@@ -42,7 +42,7 @@ The installer is not code-signed, so Windows may show a reputation warning. Its 
 | Storage | At least 7 GB free for initial setup |
 | Network | Internet connection for first-time downloads |
 
-This beta was tested on Windows 11 with an RTX 3050 Laptop GPU (4 GB VRAM). That is a **tested configuration, not a minimum GPU specification**. Other hardware has not been broadly validated. The installer adds Microsoft WebView2 if it is missing.
+Windows 10 should work but has not been tested. This beta was tested on Windows 11 with an RTX 3050 Laptop GPU (4 GB VRAM). That is a **tested configuration, not a minimum GPU specification**. Other hardware has not been broadly validated. The installer adds Microsoft WebView2 if it is missing.
 
 ## Quick start
 

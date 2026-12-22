@@ -1,7 +1,7 @@
 # FAQ
 
 **What do I need to run Borasuki?**
-Windows 10 or 11 (x64), a compatible NVIDIA GPU and driver, and at least 7 GB of free disk space. There is no CPU fallback.
+Windows 10 or 11 (x64), a compatible NVIDIA GPU and driver, and at least 7 GB of free disk space. There is no CPU fallback. It is tested on Windows 11; Windows 10 should work but has not been tested.
 
 **Windows warns me about the installer. Is that expected?**
 Yes, the installer is not code-signed. Compare its SHA-256 with the one on the [release page](https://github.com/huseyincancalti/Borasuki/releases), then choose **More info → Run anyway**.
