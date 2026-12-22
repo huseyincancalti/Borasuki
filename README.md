@@ -6,7 +6,7 @@
 
 **A Windows app for 2× upscaling anime and animation video.**
 
-[![Python 3](https://img.shields.io/badge/Python-3.11%2B-3776AB)](https://www.python.org/)
+[![Python 3](https://img.shields.io/badge/Python-3.13-3776AB)](https://www.python.org/)
 [![TensorRT](https://img.shields.io/badge/Inference-TensorRT-76B900)](https://developer.nvidia.com/tensorrt)
 
 </div>
@@ -117,4 +117,4 @@ Borasuki's source is available under the [MIT License](LICENSE). Downloaded proc
 
 ---
 
-Hüseyin Can ÇALTI · [karakedidub.com](https://karakedidub.com) · [hsyncalti2@gmail.com](mailto:hsyncalti2@gmail.com)
+Hüseyin Can ÇALTI · [karakedidub.com](https://karakedidub.com) · [karakedidub@gmail.com](mailto:karakedidub@gmail.com)
