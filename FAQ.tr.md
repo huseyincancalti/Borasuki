@@ -1,7 +1,7 @@
 # SSS
 
 **Borasuki'yi çalıştırmak için ne gerekiyor?**
-Windows 10 ya da 11 (x64), uyumlu bir NVIDIA ekran kartı ve sürücüsü, en az 7 GB boş disk alanı. İşlemciyle çalışma seçeneği yok. Windows 11'de denendi; Windows 10'da çalışması beklenir ama denenmedi.
+Windows (x64), uyumlu bir NVIDIA ekran kartı ve sürücüsü, en az 7 GB boş disk alanı. İşlemciyle çalışma seçeneği yok. Windows 11'de denendi; Windows 10'da çalışması beklenir ama denenmedi.
 
 **Windows kurulum dosyası için uyarı veriyor. Bu normal mi?**
 Evet, kurulum dosyası imzalı değil. SHA-256 değerini [sürüm sayfasındaki](https://github.com/huseyincancalti/Borasuki/releases) değerle karşılaştır, sonra "More info → Run anyway" seçeneğini kullan.
