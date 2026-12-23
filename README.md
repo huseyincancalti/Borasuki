@@ -37,12 +37,12 @@ The installer is not code-signed, so Windows may show a reputation warning. Its 
 
 | Required | Details |
 |---|---|
-| Operating system | Windows 10 or 11, x64 |
+| Operating system | Tested on Windows 11; expected to work on Windows 10, but not tested. x64 |
 | Graphics | Compatible NVIDIA GPU and driver; no CPU fallback |
 | Storage | At least 7 GB free for initial setup |
 | Network | Internet connection for first-time downloads |
 
-Windows 10 should work but has not been tested. This beta was tested on Windows 11 with an RTX 3050 Laptop GPU (4 GB VRAM). That is a **tested configuration, not a minimum GPU specification**. Other hardware has not been broadly validated. The installer adds Microsoft WebView2 if it is missing.
+This beta was tested on Windows 11 with an RTX 3050 Laptop GPU (4 GB VRAM). That is a **tested configuration, not a minimum GPU specification**. Other hardware has not been broadly validated. The installer adds Microsoft WebView2 if it is missing.
 
 ## Quick start
 

@@ -1,0 +1,109 @@
+{
+  "name": "Borasuki",
+  "platforms": [
+    "Windows",
+    "NVIDIA GPU"
+  ],
+  "tr": {
+    "tagline": "Anime ve animasyon videolarının çözünürlüğünü 2 katına çıkaran, GPU hızlandırmalı video upscaler.",
+    "description": "Borasuki, anime ve animasyon videoları için geliştirdiğim yerel bir 2x video upscaler. Real-CUGAN ve TensorRT ile çözünürlüğü artırır; isteğe bağlı denoise ve renk kontrolleri sunar. Önce/sonra önizlemesiyle sonucu inceleyip videoları iş kuyruğunda yönetmeyi sağlar. Windows ve uyumlu bir NVIDIA GPU gerektirir. SDR, progressive ve sabit kare hızlı kaynaklar içindir. Sonuçlar kaynağa göre değişir.",
+    "kind": "Masaüstü programı",
+    "what": "Video upscaler",
+    "features": [
+      [
+        "2 kat yükseltme",
+        "Uyumlu bir NVIDIA GPU’da TensorRT FP16 üzerinden Real-CUGAN çıkarımı."
+      ],
+      [
+        "Bağımsız kontroller",
+        "Üç seviyeli isteğe bağlı denoise; Adaptif, Referans, Orijinal ve elle renk modları. Adaptif mod tüm video için tek bir ayar seçer."
+      ],
+      [
+        "Önizleme ve kuyruk",
+        "İşe başlamadan önce kısa bir orijinal/işlenmiş bölümü karşılaştır. Bir ya da birden çok video ekle; işleri duraklat, sürdür, yeniden dene ya da iptal et."
+      ],
+      [
+        "MP4 veya MKV çıktı",
+        "HEVC Main10 donanım kodlaması. MP4, uyumsuz altyazı ya da ek dosyaları atmadan önce uyarır; uyumsuz ses sessizce bırakılmaz."
+      ],
+      [
+        "Güncelleme bildirimleri",
+        "Açılışta arka planda kontrol, Ayarlar’da elle kontrol. Güncellemeler hiçbir zaman otomatik kurulmaz."
+      ]
+    ],
+    "requirements": [
+      [
+        "İşletim sistemi",
+        "Windows 11’de denendi; Windows 10’da çalışması beklenir ama denenmedi. x64"
+      ],
+      [
+        "Grafik",
+        "Uyumlu bir NVIDIA GPU ve sürücü; CPU yedeği yok"
+      ],
+      [
+        "Depolama",
+        "İlk kurulum için en az 7 GB boş alan"
+      ],
+      [
+        "Ağ",
+        "İlk indirmeler için internet bağlantısı"
+      ]
+    ],
+    "install": [
+      "Yükleyiciyi sürümler sayfasından indirip çalıştır.",
+      "Borasuki’yi aç ve uygulama içi işleme kurulumunu tamamla. İlk kurulum yaklaşık 3 GB’lık bileşenleri doğrudan yayıncılarından indirir.",
+      "Bir video ekle; denoise ve renk ayarlarını, çıktı klasörünü ve MP4 ya da MKV’yi seç. Kısa bir bölümü önizle ya da işi kuyruğa ekle."
+    ]
+  },
+  "en": {
+    "tagline": "A GPU-accelerated video upscaler that doubles the resolution of anime and animation videos.",
+    "description": "Borasuki is a local 2x video upscaler I built for anime and animation. It uses Real-CUGAN and TensorRT, with optional denoise and color controls. Compare a before/after preview and manage videos in a processing queue. Requires Windows and a compatible NVIDIA GPU; for SDR, progressive, constant-frame-rate sources only. Results depend on the source.",
+    "kind": "Desktop program",
+    "what": "Video upscaler",
+    "features": [
+      [
+        "2x upscaling",
+        "Real-CUGAN inference through TensorRT FP16 on a compatible NVIDIA GPU."
+      ],
+      [
+        "Independent controls",
+        "Optional denoise with three levels; Adaptive, Reference, Original and manual color modes. Adaptive mode picks a single setting for the whole video."
+      ],
+      [
+        "Preview and queue",
+        "Before starting a job, compare a short original/processed segment. Add one or several videos; pause, resume, retry or cancel jobs."
+      ],
+      [
+        "MP4 or MKV output",
+        "HEVC Main10 hardware encoding. MP4 warns before dropping incompatible subtitles or attachments; incompatible audio is not silently left out."
+      ],
+      [
+        "Update notifications",
+        "A background check at launch, a manual check in Settings. Updates are never installed automatically."
+      ]
+    ],
+    "requirements": [
+      [
+        "Operating system",
+        "Tested on Windows 11; expected to work on Windows 10, but not tested. x64"
+      ],
+      [
+        "Graphics",
+        "A compatible NVIDIA GPU and driver; no CPU fallback"
+      ],
+      [
+        "Storage",
+        "At least 7 GB of free space for the first installation"
+      ],
+      [
+        "Network",
+        "An internet connection for the first downloads"
+      ]
+    ],
+    "install": [
+      "Download the installer from the releases page and run it.",
+      "Open Borasuki and complete the in-app processing setup. The first setup downloads about 3 GB of components directly from their publishers.",
+      "Add a video; choose the denoise and color settings, the output folder and MP4 or MKV. Preview a short segment or add the job to the queue."
+    ]
+  }
+}
